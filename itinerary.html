@@ -1,0 +1,732 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Trip Itinerary Planner&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #020617;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(circle at top, #1f2937 0, #020617 55%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.app-shell {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1200px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 24px 12px 40px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 26px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 0 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.subtitle {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 13px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #9ca3af;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.layout {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: 1.2fr 1.1fr;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 900px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.layout {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>grid-template-columns: 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.panel {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15, 23, 42, 0.95);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 18px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(148, 163, 184, 0.25);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 20px 40px rgba(15, 23, 42, 0.8);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.panel-header {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.panel-title {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 15px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 3px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(148, 163, 184, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #9ca3af;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stops-list {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-height: 520px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding-right: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stop-card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(31, 41, 55, 0.9);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 64, 175, 0.3));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: grab;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.08s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stop-card.selected {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 10px 26px rgba(56, 189, 248, 0.25);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stop-top-row {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: baseline;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stop-name {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>word-break: break-word;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stop-dates {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #cbd5f5;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stop-bottom-row {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stop-country {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #9ca3af;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stop-actions {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 3px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(148, 163, 184, 0.5);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15, 23, 42, 0.95);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transition: background 0.1s ease, border-color 0.1s ease, transform 0.08s ease;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15, 23, 42, 1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-0.5px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-primary {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #38bdf8, #6366f1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 14px 30px rgba(37, 99, 235, 0.55);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-right: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-primary:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 18px 36px rgba(37, 99, 235, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-danger {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: rgba(239, 68, 68, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #fecaca;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.add-row {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: centre;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.add-hint {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #9ca3af;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field label {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #9ca3af;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field input,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field textarea {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(55, 65, 81, 0.9);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(15, 23, 42, 0.95);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field input:focus,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field textarea:focus {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #38bdf8;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field textarea {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>resize: vertical;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 60px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.divider {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-top: 1px solid rgba(55, 65, 81, 0.9);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 14px 0 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.travel-list {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-height: 260px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow: auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding-right: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.travel-item {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 9px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.15), rgba(15, 23, 42, 0.96));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(30, 64, 175, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 11px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.travel-top {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: centre;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 2px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.travel-route {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.travel-mode {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #a5b4fc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.export-row {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: centre;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 2px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid rgba(148, 163, 184, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #9ca3af;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- React + ReactDOM + Babel --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://unpkg.com/react@18/umd/react.development.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://unpkg.com/babel-standalone@6/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const { useState } = React;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const initialStops = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: 1, place: "Madrid", country: "Spain", start: "2026-05-20", end: "2026-05-24", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: 2, place: "Barcelona", country: "Spain", start: "2026-05-24", end: "2026-05-27", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: 3, place: "Santorini", country: "Greece", start: "2026-05-27", end: "2026-05-31", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: 4, place: "Milos", country: "Greece", start: "2026-05-31", end: "2026-06-05", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: 5, place: "Paros", country: "Greece", start: "2026-06-05", end: "2026-06-08", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: 6, place: "Rome", country: "Italy", start: "2026-06-10", end: "2026-06-13", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: 7, place: "Florence", country: "Italy", start: "2026-06-13", end: "2026-06-16", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: 8, place: "Amalfi Coast", country: "Italy", start: "2026-06-16", end: "2026-06-20", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: 9, place: "Paris", country: "France", start: "2026-06-20", end: "2026-06-23", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: 10, place: "Abu Dhabi", country: "UAE", start: "2026-06-23", end: "2026-06-26", notes: "" },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{ id: 11, place: "Dubai", country: "UAE", start: "2026-06-26", end: "2026-06-29", notes: "" }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const MS_PER_DAY = 24 * 60 * 60 * 1000;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function formatDate(date) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const iso = date.toISOString();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return iso.slice(0, 10);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getDurationDays(stop) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!stop.start || !stop.end) return 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const s = new Date(stop.start);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const e = new Date(stop.end);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let diff = Math.round((e.getTime() - s.getTime()) / MS_PER_DAY);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (isNaN(diff) || diff &lt; 1) diff = 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return diff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function recalcDates(stops) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!stops.length) return stops;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const first = stops[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let currentDate = first.start ? new Date(first.start) : new Date();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const updated = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let i = 0; i &lt; stops.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const stop = stops[i];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const duration = getDurationDays(stop);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const start = i === 0 ? currentDate : new Date(currentDate.getTime());</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const end = new Date(start.getTime() + duration * MS_PER_DAY);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updated.push(</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Object.assign({}, stop, {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>start: formatDate(start),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>end: formatDate(end)</p>
+<p class="p1"><span class="Apple-converted-space">          </span>})</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>currentDate = end;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return updated;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getCountryColour(country) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const map = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Spain: "#f97316",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Greece: "#22c55e",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Italy: "#eab308",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>France: "#6366f1",</p>
+<p class="p1"><span class="Apple-converted-space">        </span>UAE: "#ec4899"</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (map[country]) return map[country];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return "#6b7280";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function buildMapsUrl(from, to) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const fromStr = encodeURIComponent(from.place + ", " + from.country);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const toStr = encodeURIComponent(to.place + ", " + to.country);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return "https://www.google.com/maps/dir/" + fromStr + "/" + toStr;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function App() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const [stops, setStops] = useState(recalcDates(initialStops));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const [selectedId, setSelectedId] = useState(stops.length ? stops[0].id : null);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const [dragIndex, setDragIndex] = useState(null);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const selected = stops.find(s =&gt; s.id === selectedId) || null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function updateStop(id, field, value) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const updated = stops.map(s =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (s.id === id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const copy = Object.assign({}, s);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>copy[field] = value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return copy;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStops(recalcDates(updated));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function onDragStart(index) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setDragIndex(index);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function onDragOver(event) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>event.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function onDrop(targetIndex) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (dragIndex === null || dragIndex === targetIndex) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const arr = stops.slice();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const moved = arr.splice(dragIndex, 1)[0];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>arr.splice(targetIndex, 0, moved);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const recalced = recalcDates(arr);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStops(recalced);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setDragIndex(null);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function move(id, dir) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const index = stops.findIndex(s =&gt; s.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (index &lt; 0) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const target = dir === "up" ? index - 1 : index + 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (target &lt; 0 || target &gt;= stops.length) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const arr = stops.slice();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const temp = arr[index];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>arr[index] = arr[target];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>arr[target] = temp;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStops(recalcDates(arr));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function addStop() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const nextId = stops.length ? stops[stops.length - 1].id + 1 : 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const last = stops[stops.length - 1];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const start = last ? last.end : formatDate(new Date());</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const end = start;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const newStop = {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: nextId,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>place: "New stop",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>country: "",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>start: start,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>end: end,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>notes: ""</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const updated = recalcDates(stops.concat([newStop]));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStops(updated);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setSelectedId(nextId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function deleteStop(id) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const filtered = stops.filter(s =&gt; s.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const recalced = recalcDates(filtered);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setStops(recalced);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (recalced.length) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setSelectedId(recalced[0].id);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>setSelectedId(null);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function exportJson() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const data = JSON.stringify(stops, null, 2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const blob = new Blob([data], { type: "application/json" });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const a = document.createElement("a");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.download = "itinerary.json";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.body.appendChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.remove();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>function exportCsv() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const header = ["Order", "Place", "Country", "Start", "End", "Notes"];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const rows = stops.map((s, index) =&gt; [</p>
+<p class="p1"><span class="Apple-converted-space">          </span>index + 1,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>s.place,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>s.country,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>s.start,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>s.end,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>(s.notes || "").replace(/"/g, '""')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const csvLines = [header].concat(rows).map(row =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>row</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.map(val =&gt; '"' + String(val) + '"')</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.join(",")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const csv = csvLines.join("\n");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const blob = new Blob([csv], { type: "text/csv" });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const a = document.createElement("a");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.download = "itinerary.csv";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.body.appendChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.remove();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="app-shell"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h1&gt;Trip Itinerary Planner&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="subtitle"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Drag to reorder, edit dates and details, export, and view travel legs on the map.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="layout"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{/* LEFT SIDE */}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="panel-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="panel-title"&gt;Stops&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span className="badge"&gt;{stops.length} stops&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="stops-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{stops.map((stop, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>const colour = getCountryColour(stop.country);</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>key={stop.id}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>className={</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>"stop-card" + (stop.id === selectedId ? " selected" : "")</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>draggable</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onDragStart={() =&gt; onDragStart(index)}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onDragOver={onDragOver}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onDrop={() =&gt; onDrop(index)}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onClick={() =&gt; setSelectedId(stop.id)}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>style={{</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>borderLeft: "4px solid " + colour</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>}}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="stop-top-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="stop-name"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>{index + 1}. {stop.place || "New stop"}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="stop-dates"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>{stop.start} → {stop.end}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="stop-bottom-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="stop-country"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>{stop.country || "Add country"}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>className="stop-actions"</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>onClick={e =&gt; e.stopPropagation()}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>className="btn"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>onClick={() =&gt; move(stop.id, "up")}</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>↑</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>className="btn"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>onClick={() =&gt; move(stop.id, "down")}</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>↓</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>className="btn btn-danger"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>onClick={() =&gt; deleteStop(stop.id)}</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Delete</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>})}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="add-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button className="btn-primary" onClick={addStop}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>+ Add stop</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span className="add-hint"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>Drag cards up or down to change the order. Dates adjust automatically.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="export-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button className="btn" onClick={exportJson}&gt;Export JSON&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button className="btn" onClick={exportCsv}&gt;Export CSV&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>{/* RIGHT SIDE */}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="panel-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="panel-title"&gt;Details and travel&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>{selected ? (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label&gt;Place&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>value={selected.place}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onChange={e =&gt; updateStop(selected.id, "place", e.target.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label&gt;Country&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>value={selected.country}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onChange={e =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>updateStop(selected.id, "country", e.target.value)</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label&gt;Start date&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>type="date"</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>value={selected.start}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onChange={e =&gt; updateStop(selected.id, "start", e.target.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label&gt;End date&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>type="date"</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>value={selected.end}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onChange={e =&gt; updateStop(selected.id, "end", e.target.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label&gt;Notes&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;textarea</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>value={selected.notes}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>onChange={e =&gt; updateStop(selected.id, "notes", e.target.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>placeholder="Plans, hotel area, key bookings or reminders."</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="pill"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Editing dates or reordering keeps each stop’s length and pushes the rest of the trip along.</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>) : (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="pill"&gt;Select a stop on the left to edit it.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="divider"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="panel-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="panel-title"&gt;Travel legs&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span className="badge"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>{Math.max(0, stops.length - 1)} legs</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="travel-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{stops.map((stop, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>if (index === 0) return null;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>const from = stops[index - 1];</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>const to = stop;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>let mode = "";</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>if (from.country !== to.country) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>mode = "Likely flight";</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>} else if (from.country === "Greece") {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>mode = "Ferry or short flight";</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>} else if (</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>from.country === "Spain" ||</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>from.country === "Italy" ||</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>from.country === "France"</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>mode = "Train or short flight";</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>} else if (from.country === "UAE") {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>mode = "Car or private transfer";</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>mode = "Check best local option";</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>const mapsUrl = buildMapsUrl(from, to);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div key={index} className="travel-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div className="travel-top"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="travel-route"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>{index}. {from.place} → {to.place}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="travel-mode"&gt;{mode}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Dates: {from.end} → {to.start}</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div style={{ marginTop: "4px" }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;a</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>href={mapsUrl}</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>target="_blank"</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>rel="noopener noreferrer"</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>style={{</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>fontSize: "11px",</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>color: "#38bdf8",</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>textDecoration: "none"</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>}}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                          </span>View this leg on Google Maps</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>})}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>{stops.length &lt; 2 &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div className="pill"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Add at least two stops to see travel suggestions between them.</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const rootElement = document.getElementById("root");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const root = ReactDOM.createRoot(rootElement);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>root.render(&lt;App /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
