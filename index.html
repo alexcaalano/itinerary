@@ -10,16 +10,772 @@
       background: #020617;
       color: #e5e7eb;
     }
+
     body {
       margin: 0;
       padding: 0;
       background: radial-gradient(circle at top, #1f2937 0, #020617 55%);
       color: #e5e7eb;
     }
+
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 12px 40px;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin: 0 0 4px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 16px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1.1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.8);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: #9ca3af;
+    }
+
+    .stops-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 520px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .stop-card {
+      border-radius: 12px;
+      padding: 8px 10px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 64, 175, 0.3));
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.08s ease;
+    }
+
+    .stop-card.selected {
+      border-color: #38bdf8;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .stop-top-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .stop-name {
+      font-size: 14px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .stop-dates {
+      font-size: 11px;
+      color: #cbd5f5;
+      white-space: nowrap;
+    }
+
+    .stop-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+      gap: 8px;
+    }
+
+    .stop-country {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .stop-actions {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border-radius: 999px;
+      font-size: 11px;
+      padding: 3px 8px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: background 0.1s ease, border-color 0.1s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      border-color: #38bdf8;
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-0.5px);
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      font-size: 12px;
+      padding: 6px 12px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #0f172a;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.55);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 6px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.7);
+    }
+
+    .btn-danger {
+      border-color: rgba(239, 68, 68, 0.7);
+      color: #fecaca;
+    }
+
+    .add-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: centre;
+      gap: 6px;
+    }
+
+    .add-hint {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .field {
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field label {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .field input,
+    .field textarea {
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 6px 8px;
+      font-size: 12px;
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .divider {
+      border-top: 1px solid rgba(55, 65, 81, 0.9);
+      margin: 14px 0 10px;
+    }
+
+    .travel-list {
+      max-height: 260px;
+      overflow: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .travel-item {
+      border-radius: 10px;
+      padding: 8px 9px;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.15), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(30, 64, 175, 0.7);
+      font-size: 11px;
+    }
+
+    .travel-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      align-items: centre;
+      margin-bottom: 2px;
+    }
+
+    .travel-route {
+      font-weight: 600;
+    }
+
+    .travel-mode {
+      white-space: nowrap;
+      color: #a5b4fc;
+    }
+
+    .export-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: centre;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 10px;
+      color: #9ca3af;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
-  <h1 style="text-align:center; padding-top:40px;">Itinerary App Installed Successfully</h1>
-  <p style="text-align:center; opacity:0.7;">Your full interactive version is ready to paste here anytime.</p>
+  <div class="app-shell">
+    <h1>Trip Itinerary Planner</h1>
+    <div class="subtitle">
+      Drag to reorder, edit dates and details, export, and view travel legs on the map.
+    </div>
+
+    <div class="layout">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Stops</div>
+          <span class="badge" id="stopsCount"></span>
+        </div>
+        <div id="stopsList" class="stops-list"></div>
+        <div class="add-row">
+          <button class="btn-primary" id="addStopBtn">+ Add stop</button>
+          <span class="add-hint">
+            Drag cards up or down to change the order. Dates adjust automatically.
+          </span>
+        </div>
+        <div class="export-row">
+          <button class="btn" id="exportJsonBtn">Export JSON</button>
+          <button class="btn" id="exportCsvBtn">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Details and travel</div>
+        </div>
+        <div id="detailsContent"></div>
+        <div class="divider"></div>
+        <div class="panel-header">
+          <div class="panel-title">Travel legs</div>
+          <span class="badge" id="legsCount"></span>
+        </div>
+        <div id="travelList" class="travel-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var stops = [
+      { id: 1, place: "Madrid", country: "Spain", start: "2026-05-20", end: "2026-05-24", notes: "" },
+      { id: 2, place: "Barcelona", country: "Spain", start: "2026-05-24", end: "2026-05-27", notes: "" },
+      { id: 3, place: "Santorini", country: "Greece", start: "2026-05-27", end: "2026-05-31", notes: "" },
+      { id: 4, place: "Milos", country: "Greece", start: "2026-05-31", end: "2026-06-05", notes: "" },
+      { id: 5, place: "Paros", country: "Greece", start: "2026-06-05", end: "2026-06-08", notes: "" },
+      { id: 6, place: "Rome", country: "Italy", start: "2026-06-10", end: "2026-06-13", notes: "" },
+      { id: 7, place: "Florence", country: "Italy", start: "2026-06-13", end: "2026-06-16", notes: "" },
+      { id: 8, place: "Amalfi Coast", country: "Italy", start: "2026-06-16", end: "2026-06-20", notes: "" },
+      { id: 9, place: "Paris", country: "France", start: "2026-06-20", end: "2026-06-23", notes: "" },
+      { id: 10, place: "Abu Dhabi", country: "UAE", start: "2026-06-23", end: "2026-06-26", notes: "" },
+      { id: 11, place: "Dubai", country: "UAE", start: "2026-06-26", end: "2026-06-29", notes: "" }
+    ];
+
+    var selectedId = stops.length ? stops[0].id : null;
+    var dragIndex = null;
+    var MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+    function formatDate(date) {
+      var iso = date.toISOString();
+      return iso.slice(0, 10);
+    }
+
+    function getDurationDays(stop) {
+      if (!stop.start || !stop.end) return 1;
+      var s = new Date(stop.start);
+      var e = new Date(stop.end);
+      var diff = Math.round((e.getTime() - s.getTime()) / MS_PER_DAY);
+      if (isNaN(diff) || diff < 1) diff = 1;
+      return diff;
+    }
+
+    function recalcDates(arr) {
+      if (!arr.length) return arr;
+      var first = arr[0];
+      var currentDate = first.start ? new Date(first.start) : new Date();
+      var updated = [];
+      for (var i = 0; i < arr.length; i++) {
+        var stop = arr[i];
+        var duration = getDurationDays(stop);
+        var start = i === 0 ? currentDate : new Date(currentDate.getTime());
+        var end = new Date(start.getTime() + duration * MS_PER_DAY);
+        updated.push({
+          id: stop.id,
+          place: stop.place,
+          country: stop.country,
+          start: formatDate(start),
+          end: formatDate(end),
+          notes: stop.notes
+        });
+        currentDate = end;
+      }
+      return updated;
+    }
+
+    function getCountryColour(country) {
+      var map = {
+        "Spain": "#f97316",
+        "Greece": "#22c55e",
+        "Italy": "#eab308",
+        "France": "#6366f1",
+        "UAE": "#ec4899"
+      };
+      return map[country] || "#6b7280";
+    }
+
+    function buildMapsUrl(from, to) {
+      var fromStr = encodeURIComponent(from.place + ", " + from.country);
+      var toStr = encodeURIComponent(to.place + ", " + to.country);
+      return "https://www.google.com/maps/dir/" + fromStr + "/" + toStr;
+    }
+
+    function renderStops() {
+      var list = document.getElementById("stopsList");
+      var count = document.getElementById("stopsCount");
+      list.innerHTML = "";
+      count.textContent = stops.length + " stops";
+
+      for (var i = 0; i < stops.length; i++) {
+        (function(index) {
+          var stop = stops[index];
+          var card = document.createElement("div");
+          card.className = "stop-card" + (stop.id === selectedId ? " selected" : "");
+          card.draggable = true;
+          card.dataset.index = index;
+          card.style.borderLeft = "4px solid " + getCountryColour(stop.country);
+
+          card.addEventListener("click", function() {
+            selectedId = stop.id;
+            renderAll();
+          });
+
+          card.addEventListener("dragstart", function() {
+            dragIndex = index;
+          });
+
+          card.addEventListener("dragover", function(e) {
+            e.preventDefault();
+          });
+
+          card.addEventListener("drop", function(e) {
+            e.preventDefault();
+            var targetIndex = parseInt(card.dataset.index, 10);
+            if (dragIndex === null || dragIndex === targetIndex) return;
+            var moved = stops.splice(dragIndex, 1)[0];
+            stops.splice(targetIndex, 0, moved);
+            stops = recalcDates(stops);
+            dragIndex = null;
+            renderAll();
+          });
+
+          var topRow = document.createElement("div");
+          topRow.className = "stop-top-row";
+
+          var name = document.createElement("div");
+          name.className = "stop-name";
+          name.textContent = (index + 1) + ". " + (stop.place || "New stop");
+
+          var dates = document.createElement("div");
+          dates.className = "stop-dates";
+          dates.textContent = stop.start + " → " + stop.end;
+
+          topRow.appendChild(name);
+          topRow.appendChild(dates);
+
+          var bottomRow = document.createElement("div");
+          bottomRow.className = "stop-bottom-row";
+
+          var country = document.createElement("div");
+          country.className = "stop-country";
+          country.textContent = stop.country || "Add country";
+
+          var actions = document.createElement("div");
+          actions.className = "stop-actions";
+
+          var upBtn = document.createElement("button");
+          upBtn.className = "btn";
+          upBtn.textContent = "↑";
+          upBtn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            moveStop(stop.id, "up");
+          });
+
+          var downBtn = document.createElement("button");
+          downBtn.className = "btn";
+          downBtn.textContent = "↓";
+          downBtn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            moveStop(stop.id, "down");
+          });
+
+          var delBtn = document.createElement("button");
+          delBtn.className = "btn btn-danger";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            deleteStop(stop.id);
+          });
+
+          actions.appendChild(upBtn);
+          actions.appendChild(downBtn);
+          actions.appendChild(delBtn);
+
+          bottomRow.appendChild(country);
+          bottomRow.appendChild(actions);
+
+          card.appendChild(topRow);
+          card.appendChild(bottomRow);
+
+          list.appendChild(card);
+        })(i);
+      }
+    }
+
+    function renderDetails() {
+      var container = document.getElementById("detailsContent");
+      container.innerHTML = "";
+      var stop = null;
+      for (var i = 0; i < stops.length; i++) {
+        if (stops[i].id === selectedId) {
+          stop = stops[i];
+          break;
+        }
+      }
+      if (!stop) {
+        var msg = document.createElement("div");
+        msg.className = "pill";
+        msg.textContent = "Select a stop on the left to edit it.";
+        container.appendChild(msg);
+        return;
+      }
+
+      function makeField(labelText, id, type, value) {
+        var field = document.createElement("div");
+        field.className = "field";
+        var label = document.createElement("label");
+        label.textContent = labelText;
+        var input = document.createElement("input");
+        input.type = type;
+        input.id = id;
+        input.value = value;
+        field.appendChild(label);
+        field.appendChild(input);
+        container.appendChild(field);
+        return input;
+      }
+
+      var placeInput = makeField("Place", "inputPlace", "text", stop.place);
+      var countryInput = makeField("Country", "inputCountry", "text", stop.country);
+      var startInput = makeField("Start date", "inputStart", "date", stop.start);
+      var endInput = makeField("End date", "inputEnd", "date", stop.end);
+
+      var notesField = document.createElement("div");
+      notesField.className = "field";
+      var notesLabel = document.createElement("label");
+      notesLabel.textContent = "Notes";
+      var notesInput = document.createElement("textarea");
+      notesInput.id = "inputNotes";
+      notesInput.value = stop.notes || "";
+      notesField.appendChild(notesLabel);
+      notesField.appendChild(notesInput);
+      container.appendChild(notesField);
+
+      var pill = document.createElement("div");
+      pill.className = "pill";
+      pill.textContent = "Editing dates or reordering keeps each stop’s length and pushes the rest of the trip along.";
+      container.appendChild(pill);
+
+      placeInput.addEventListener("input", function() {
+        stop.place = placeInput.value;
+        renderStops();
+        renderTravel();
+      });
+
+      countryInput.addEventListener("input", function() {
+        stop.country = countryInput.value;
+        renderStops();
+        renderTravel();
+      });
+
+      startInput.addEventListener("input", function() {
+        stop.start = startInput.value;
+        stops = recalcDates(stops);
+        renderAll();
+      });
+
+      endInput.addEventListener("input", function() {
+        stop.end = endInput.value;
+        stops = recalcDates(stops);
+        renderAll();
+      });
+
+      notesInput.addEventListener("input", function() {
+        stop.notes = notesInput.value;
+      });
+    }
+
+    function renderTravel() {
+      var list = document.getElementById("travelList");
+      var legsCount = document.getElementById("legsCount");
+      list.innerHTML = "";
+      var legs = stops.length > 1 ? stops.length - 1 : 0;
+      legsCount.textContent = legs + " legs";
+
+      if (legs === 0) {
+        var pill = document.createElement("div");
+        pill.className = "pill";
+        pill.textContent = "Add at least two stops to see travel suggestions between them.";
+        list.appendChild(pill);
+        return;
+      }
+
+      for (var i = 1; i < stops.length; i++) {
+        var from = stops[i - 1];
+        var to = stops[i];
+
+        var mode;
+        if (from.country !== to.country) {
+          mode = "Likely flight";
+        } else if (from.country === "Greece") {
+          mode = "Ferry or short flight";
+        } else if (from.country === "Spain" || from.country === "Italy" || from.country === "France") {
+          mode = "Train or short flight";
+        } else if (from.country === "UAE") {
+          mode = "Car or private transfer";
+        } else {
+          mode = "Check best local option";
+        }
+
+        var item = document.createElement("div");
+        item.className = "travel-item";
+
+        var top = document.createElement("div");
+        top.className = "travel-top";
+
+        var route = document.createElement("div");
+        route.className = "travel-route";
+        route.textContent = i + ". " + from.place + " → " + to.place;
+
+        var modeEl = document.createElement("div");
+        modeEl.className = "travel-mode";
+        modeEl.textContent = mode;
+
+        top.appendChild(route);
+        top.appendChild(modeEl);
+
+        var dates = document.createElement("div");
+        dates.textContent = "Dates: " + from.end + " → " + to.start;
+
+        var linkWrap = document.createElement("div");
+        linkWrap.style.marginTop = "4px";
+        var a = document.createElement("a");
+        a.href = buildMapsUrl(from, to);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = "View this leg on Google Maps";
+        a.style.fontSize = "11px";
+        a.style.color = "#38bdf8";
+        a.style.textDecoration = "none";
+        linkWrap.appendChild(a);
+
+        item.appendChild(top);
+        item.appendChild(dates);
+        item.appendChild(linkWrap);
+
+        list.appendChild(item);
+      }
+    }
+
+    function moveStop(id, direction) {
+      var index = -1;
+      for (var i = 0; i < stops.length; i++) {
+        if (stops[i].id === id) {
+          index = i;
+          break;
+        }
+      }
+      if (index === -1) return;
+      var target = direction === "up" ? index - 1 : index + 1;
+      if (target < 0 || target >= stops.length) return;
+      var temp = stops[index];
+      stops[index] = stops[target];
+      stops[target] = temp;
+      stops = recalcDates(stops);
+      renderAll();
+    }
+
+    function deleteStop(id) {
+      var filtered = [];
+      for (var i = 0; i < stops.length; i++) {
+        if (stops[i].id !== id) {
+          filtered.push(stops[i]);
+        }
+      }
+      stops = recalcDates(filtered);
+      if (stops.length) {
+        selectedId = stops[0].id;
+      } else {
+        selectedId = null;
+      }
+      renderAll();
+    }
+
+    function addStop() {
+      var nextId = stops.length ? stops[stops.length - 1].id + 1 : 1;
+      var last = stops[stops.length - 1];
+      var start = last ? last.end : formatDate(new Date());
+      var end = start;
+      var newStop = {
+        id: nextId,
+        place: "New stop",
+        country: "",
+        start: start,
+        end: end,
+        notes: ""
+      };
+      stops.push(newStop);
+      stops = recalcDates(stops);
+      selectedId = nextId;
+      renderAll();
+    }
+
+    function exportJson() {
+      var data = JSON.stringify(stops, null, 2);
+      var blob = new Blob([data], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "itinerary.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCsv() {
+      var header = ["Order", "Place", "Country", "Start", "End", "Notes"];
+      var rows = [];
+      for (var i = 0; i < stops.length; i++) {
+        var s = stops[i];
+        var row = [
+          i + 1,
+          s.place,
+          s.country,
+          s.start,
+          s.end,
+          (s.notes || "").replace(/"/g, '""')
+        ];
+        rows.push(row);
+      }
+      var lines = [];
+      lines.push(header.join(","));
+      for (var j = 0; j < rows.length; j++) {
+        var r = rows[j];
+        for (var k = 0; k < r.length; k++) {
+          r[k] = '"' + String(r[k]) + '"';
+        }
+        lines.push(r.join(","));
+      }
+      var csv = lines.join("\n");
+      var blob = new Blob([csv], { type: "text/csv" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "itinerary.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAll() {
+      stops = recalcDates(stops);
+      renderStops();
+      renderDetails();
+      renderTravel();
+    }
+
+    document.getElementById("addStopBtn").addEventListener("click", addStop);
+    document.getElementById("exportJsonBtn").addEventListener("click", exportJson);
+    document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+
+    renderAll();
+  </script>
 </body>
 </html>
